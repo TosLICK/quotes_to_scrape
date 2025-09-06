@@ -1,1 +1,2 @@
 # quotes_to_scrape
+Built a full-stack web app for "Quotes to Scrape," allowing users to manage quotes and authors with tagging, search, and filtering. Implemented Django-based authentication with role-based access for admins to manage users and content. Integrated PostgreSQL/SQLite and MongoDB with custom data migration tools. Added pagination, CRUD operations, and responsive UI using Bootstrap and Django templates.
