@@ -10,6 +10,14 @@
     </div>
 </div>
 
+{% if tag %}
+<div class="row mb-3">
+    <div class="col-md-8">
+        <h3>Viewing tag: {{ tag }}</h3>
+    </div>
+</div>
+{% endif %}
+
 <div class="row">
     <div class="col-md-8">
         {% for quote in quotes %}
@@ -24,7 +32,7 @@
             <div class="tags">
                 Tags:
                 {% for tag in quote.tags %}
-                <a class="tag" href="/tag/{{ tag }}">{{ tag }}</a>
+                <a class="tag" href="{% url 'quotes:tag' tag %}">{{ tag }}</a>
                 {% endfor %}
             </div>
         </div>
@@ -34,19 +42,19 @@
             <ul class="pager">
                 <li class="previous">
                     <a class="{% if not quotes.has_previous %} disabled {% endif %}"
-                        href="{% if quotes.has_previous %} {% url 'quotes:root_paginate' quotes.previous_page_number %} {% else %} # {% endif %}">
+                        href="{% if quotes.has_previous %}{% if tag %}{% url 'quotes:tag_paginate' tag quotes.previous_page_number %}{% else %}{% url 'quotes:root_paginate' quotes.previous_page_number %}{% endif %}{% else %}#{% endif %}">
                         <span aria-hidden="true">←</span> Previous
                     </a>
                 </li>
-                
-                
+
+
                 <li class="next">
                     <a class="{% if not quotes.has_next %} disabled {% endif %}"
-                        href="{% if quotes.has_next %} {% url 'quotes:root_paginate' quotes.next_page_number %} {% else %} # {% endif %}">
+                        href="{% if quotes.has_next %}{% if tag %}{% url 'quotes:tag_paginate' tag quotes.next_page_number %}{% else %}{% url 'quotes:root_paginate' quotes.next_page_number %}{% endif %}{% else %}#{% endif %}">
                         Next <span aria-hidden="true">→</span>
                     </a>
                 </li>
-            
+
             </ul>
         </nav>
     </div>

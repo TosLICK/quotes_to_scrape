@@ -11,4 +11,6 @@ urlpatterns = [
     path('new_author/', views.new_author, name='new_author'),
     path('new_quote/', views.new_quote, name='new_quote'),
     path('author/<str:id>', views.author, name='author'),
+    path('tag/<str:tag>/<int:page>', views.tag, name='tag_paginate'),
+    path('tag/<str:tag>', views.tag, name='tag'),
 ]

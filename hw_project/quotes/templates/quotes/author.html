@@ -8,11 +8,11 @@
             <p>{{author.fullname}}</p>
         </h2>
         <p><b>Born:</b> on {{author.born_date}} {{author.born_location}}</p>
-        <p><b>About:</b></p> 
+        <p><b>About:</b></p>
         <p>{{author.description}}</p>
     </div>
 </div>
-<p><b>Quotes by {{author.fullname}}</b></p> 
+<p><b>Quotes by {{author.fullname}}</b></p>
 <div class="row">
     <div class="col-md-8">
         {% for quote in quotes %}
@@ -27,7 +27,7 @@
             <div class="tags">
                 Tags:
                 {% for tag in quote.tags %}
-                <a class="tag" href="/tag/{{ tag }}">{{ tag }}</a>
+                <a class="tag" href="{% url 'quotes:tag' tag %}">{{ tag }}</a>
                 {% endfor %}
             </div>
         </div>

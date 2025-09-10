@@ -2,7 +2,7 @@ from bson import ObjectId
 from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import login_required
 
-from django.core.paginator import Paginator
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 # Create your views here.
 from .utils import get_mongodb
@@ -80,6 +80,19 @@ def author(request, id):
     author = db.authors.find_one({'_id': ObjectId(id)})
     if author is None:
         return render(request, 'quotes/author.html', context={'author': None, 'quotes': None})
-    
+
     quotes = db.quotes.find({'author': author['_id']})
     return render(request, 'quotes/author.html', context={'quotes': quotes, 'author': author})
+
+def tag(request, tag, page=1):
+    db = get_mongodb()
+    # find quotes where the tags array contains the tag string
+    quotes = db.quotes.find({'tags': tag})
+    per_page = 10
+    paginator = Paginator(list(quotes), per_page)
+    try:
+        quotes_on_page = paginator.page(page)
+    except (EmptyPage, PageNotAnInteger):
+        quotes_on_page = paginator.page(paginator.num_pages) if paginator.num_pages else []
+    # reuse the same index template; pass 'tag' so templates can adjust links/headings
+    return render(request, 'quotes/index.html', context={'quotes': quotes_on_page, 'tag': tag})

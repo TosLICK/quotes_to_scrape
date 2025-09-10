@@ -1,8 +1,11 @@
 from bson import json_util
 from mongoengine import Document, StringField, ReferenceField, ListField, BooleanField, CASCADE
+from typing import cast, Any, ClassVar
 
 
 class Author(Document):
+    id: Any
+    objects: ClassVar[Any]
     fullname = StringField(required=True, unique=True)
     born_date = StringField(max_length=50)
     born_location = StringField(max_length=150)
@@ -17,5 +20,7 @@ class Quote(Document):
 
     def to_json(self, *args, **kwargs):
         data = self.to_mongo(*args, **kwargs)
-        data['author'] = self.author.fullname
+        author_obj = cast(Author, self.author)
+        data['author'] = author_obj.fullname
+        # data['author'] = self.author.fullname
         return json_util.dumps(data, ensure_ascii=False)

@@ -26,17 +26,29 @@ quotes = db.quotes.find()
 
 for quote in quotes:
     tags = []
-    for tag in quote['tags']:
+    for tag in quote.get('tags') or []:
         tag_obj, *_ = Tag.objects.get_or_create(name=tag)
         tags.append(tag_obj)
 
-    exist_quote = bool(len(Quote.objects.filter(quote=quote['quote'])))
+    exist_quote = Quote.objects.filter(quote=quote.get('quote')).first() is not None
 
     if not exist_quote:
-        author = db.authors.find_one({'_id': quote['author']})
-        author_obj = Author.objects.get(fullname=author['fullname'])
+        author = db.authors.find_one({'_id': quote.get('author')})
+        if author is None:
+            continue
+
+        fullname = author.get('fullname')
+        if not fullname:
+            continue
+
+        try:
+            author_obj = Author.objects.get(fullname=fullname)
+        except Author.DoesNotExist:
+            author_obj = Author.objects.create(fullname=fullname)
+            # author_obj = Author.objects.get(fullname=author['fullname'])
+
         quote_obj = Quote.objects.create(
-            quote=quote['quote'],
+            quote=quote.get('quote'),
             author=author_obj
         )
         for tag in tags:
